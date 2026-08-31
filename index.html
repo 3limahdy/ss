@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(135deg, #ffd9e8, #fff0f6, #ffd1e5);
+            color: #702c4b;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts */
+
+        .heart {
+            position: fixed;
+            bottom: -40px;
+            font-size: 25px;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: float 9s linear infinite;
+            z-index: 1;
+        }
+
+        .heart:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(2) {
+            left: 25%;
+            animation-delay: 3s;
+        }
+
+        .heart:nth-child(3) {
+            left: 50%;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(4) {
+            left: 75%;
+            animation-delay: 5s;
+        }
+
+        .heart:nth-child(5) {
+            left: 90%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mini-title {
+            font-size: 18px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            animation: fadeDown 1.2s ease;
+        }
+
+        h1 {
+            font-size: clamp(55px, 10vw, 100px);
+            color: #d94178;
+            line-height: 1;
+            margin-bottom: 15px;
+            animation: fadeDown 1.5s ease;
+        }
+
+        .hero-name {
+            font-size: clamp(30px, 6vw, 55px);
+            margin-bottom: 25px;
+            animation: fadeDown 1.8s ease;
+        }
+
+        .hero-text {
+            font-size: 19px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            animation: fadeUp 2s ease;
+        }
+
+        /* Button */
+
+        .main-btn {
+            border: none;
+            background: #d94178;
+            color: white;
+            padding: 17px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(217, 65, 120, 0.3);
+            transition: 0.3s;
+            animation: fadeUp 2.2s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-5px) scale(1.04);
+        }
+
+        /* Surprise */
+
+        #surprise {
+            display: none;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 100px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(35px, 6vw, 55px);
+            color: #d94178;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        /* Photos */
+
+        .photos {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .photo-card {
+            width: fit-content;
+            max-width: 90%;
+            background: white;
+            padding: 12px 12px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(100, 30, 60, 0.15);
+            transition: 0.4s;
+        }
+
+        .photo-card:nth-child(1) {
+            transform: rotate(-2deg);
+        }
+
+        .photo-card:nth-child(2) {
+            transform: rotate(2deg);
+        }
+
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .photo {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .photo-caption {
+            margin-top: 18px;
+            font-size: 21px;
+            font-weight: 600;
+            color: #d94178;
+        }
+
+        /* Final Message */
+
+        .final-message {
+            max-width: 750px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            padding: 45px 35px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(100, 30, 60, 0.12);
+        }
+
+        .final-message p {
+            font-size: 19px;
+            line-height: 2;
+        }
+
+        .big-heart {
+            font-size: 65px;
+            margin: 25px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .ending {
+            font-size: 30px;
+            font-weight: bold;
+            color: #d94178;
+        }
+
+        /* Animations */
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .photo-card {
+                max-width: 92%;
+            }
+
+            .photo-caption {
+                font-size: 18px;
+            }
+
+            .final-message {
+                padding: 30px 20px;
+            }
+
+            .final-message p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Hearts -->
+
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💗</div>
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+
+
+    <!-- =========================
+         FIRST PAGE
+    ========================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="mini-title">
+               حاجة بسيطة كدة لأجمل واحدة في الكون ✨
+            </div>
+
+            <h1>
+                Happy Birthday
+            </h1>
+
+            <!-- غير الاسم هنا -->
+
+            <div class="hero-name">
+                Sebaaaa ❤️
+            </div>
+
+            <p class="hero-text">
+                النهاردة يوم مش عادي ...ليه بقا  لانه عيد ميلاد الدنيا بتاعتي 💕
+            </p>
+
+            <button class="main-btn" onclick="openSurprise()">
+                🎁 دوسي هنا يا كوكو
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SURPRISE
+    ========================= -->
+
+    <div id="surprise">
+
+
+        <!-- =========================
+             PHOTOS
+        ========================= -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Just You & Me ❤️
+            </h2>
+
+            <p class="section-subtitle">
+               اجمل صور لأجمل كوكو 💕
+            </p>
+
+
+            <div class="photos">
+
+
+                <!-- PHOTO 1 -->
+                  <div class="photo-card">
+
+                    <img
+                        src="photo0.jpg"
+                        class="photo"
+                        alt="Our Photo"
+                    >
+
+                    <div class="photo-caption">
+                    اقدم صورة لأصغر كوكو يخربيت العسل اقسم بالله
+                    </div>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img
+                        src="photo1.jpg"
+                        class="photo"
+                        alt="Our Photo"
+                    >
+
+                    <div class="photo-caption">
+                       ❤️ اكتر صورة بحبها ❤️
+                    </div>
+
+                </div>
+
+
+                <!-- PHOTO 2 -->
+
+                <div class="photo-card">
+
+                    <img
+                        src="photo2.jpg"
+                        class="photo"
+                        alt="Our Photo"
+                    >
+
+                    <div class="photo-caption">
+                        صورة ال فيها  أكتر طرحة بتحبيها طبعا ال انا توقعت لونك المفضل صح بسببها💕
+                    </div>
+
+                </div>
+
+                 <div class="photo-card">
+
+                    <img
+                        src="photo3.jpg"
+                        class="photo"
+                        alt="Our Photo"
+                    >
+
+                    <div class="photo-caption">
+                       الصورة دي حسيت اني اتعلقت بيها جامد بصراحة بحسها صبا المبسوطة 💕
+                    </div>
+
+                </div>
+
+                 <div class="photo-card">
+
+                    <img
+                        src="photo4.jpg"
+                        class="photo"
+                        alt="Our Photo"
+                    >
+
+                    <div class="photo-caption">
+                     الصورة الاجمل طبعا ال جت بعد مرمطة البحر اينعم اتخانقنا بسببها بس مش مهم بحبها برضو 💕
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FINAL MESSAGE
+        ========================= -->
+
+        <section class="section">
+
+            <div class="final-message">
+
+                <h2 class="section-title">
+                   اخر حاجة يا كوكو 💌
+                </h2>
+
+                <div class="big-heart">
+                    ❤️
+                </div>
+
+                <p>
+
+                    Happy Birthday to cutest and best Sebaa ever.
+
+                    <br><br>
+
+                    أنا مش عارف أوصف قد إيه وجودك في حياتي فارق معايا ,انت حياتي اصلا يا كوكو دلوقتي, ربنا يخليكي ليا يا حبيبتي
+                   
+                    <br><br>
+
+                    كل سنة وانت طيبة  يا حبيبي كل سنة وانت معايا ان شاء الله تكون سنة سعيدة عليكي يا حبيبتي وتحققي فيها كل النفسك فيه 
+
+                    <br><br>
+
+                    كل سنة وإنتي طيبة يا أجمل حاجة حصلتلي. 🎂💕
+                    <br><br>
+
+                    وبما انك كل حاجة بتتمنيها كل سنة بتحصل اتمني وادعي من ربنا ان احنا نكمل مع بعض طول العمر
+
+                </p>
+
+                <br>
+
+                <div class="ending">
+                    بحبببببببك ❤️
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        function openSurprise() {
+
+            const surprise = document.getElementById("surprise");
+
+            surprise.style.display = "block";
+
+            setTimeout(function () {
+
+                surprise.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }, 100);
+
+            createHearts();
+        }
+
+
+        function createHearts() {
+
+            for (let i = 0; i < 20; i++) {
+
+                const heart = document.createElement("div");
+
+                heart.innerHTML = "❤️";
+
+                heart.style.position = "fixed";
+                heart.style.left = Math.random() * 100 + "%";
+                heart.style.top = "100%";
+                heart.style.fontSize =
+                    (15 + Math.random() * 25) + "px";
+
+                heart.style.zIndex = "999";
+                heart.style.pointerEvents = "none";
+
+                document.body.appendChild(heart);
+
+                heart.animate(
+                    [
+                        {
+                            transform: "translateY(0)",
+                            opacity: 1
+                        },
+                        {
+                            transform:
+                                "translateY(-100vh) rotate(360deg)",
+                            opacity: 0
+                        }
+                    ],
+                    {
+                        duration: 3000 + Math.random() * 2000,
+                        easing: "ease-out"
+                    }
+                );
+
+                setTimeout(function () {
+                    heart.remove();
+                }, 5000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
